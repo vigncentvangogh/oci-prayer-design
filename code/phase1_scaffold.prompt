@@ -1,0 +1,85 @@
+# Phase 1 — Scaffold the OCI Prayer App (Flutter)
+
+You are setting up a brand-new Flutter project on a Windows machine from an
+empty repo. Work from a fresh terminal. Do not trust that anything is installed — verify
+everything.
+
+**Dev machines:** primary build on **Windows** (Android + desktop). **iOS** is built and
+live-tested on Uriel's **MacBook Pro** (macOS + Xcode + iOS Simulator). This phase verifies
+Android + desktop on Windows; iOS verification happens on the MacBook from the same repo.
+
+## Context
+We are building "OCI Prayer App", a cross-platform (iOS + Android) privacy-first prayer app
+for an Eastern Orthodox Diocese. This phase is ONLY the project scaffold: toolchain,
+`flutter create`, and a clean smoke test. Do NOT implement app features, content, or UI yet.
+
+Repo convention: source lives in the `code/` directory of this repo
+(`OCI Prayer App/code/`). Initialize git inside the Flutter project.
+
+Design direction (context only — do NOT add UI deps in this phase): the app's UI baseline is
+**Material Expressive (M3)**, which Flutter supports natively, dressed in a warm-minimalism
+aesthetic (see `architecture/design-direction.md`). This phase is scaffold only; theming and
+custom design tokens land in a later phase.
+
+## Steps
+
+### 1. Verify/install toolchain (Windows)
+- Flutter SDK: `flutter --version` must resolve. If missing, install Flutter (stable channel)
+  per the official Windows install guide (git clone the repo or use the SDK zip), then ensure
+  `flutter doctor` reports the Android toolchain ready.
+- Git: `git --version` must resolve. If missing, install Git for Windows.
+- Android toolchain for building: Android Studio (or command-line SDK) with an Android SDK
+  present and `ANDROID_HOME` set. This is needed for the Android build verification step.
+- iOS: building iOS requires macOS + Xcode, which is not on this Windows machine. **iOS build +
+  iOS Simulator live-test happen on the MacBook Pro** (see top note), not here. Verify Android
+  and desktop here; do not attempt iOS on Windows.
+
+### 2. Configure toolchain
+Run `flutter doctor` and fix every issue it reports. Confirm `flutter --version` and that the
+Android SDK is reachable.
+
+### 3. Scaffold the project
+Create the Flutter project into the repo's `code/` directory:
+
+```
+cd <repo>/OCI Prayer App/code
+flutter create --org org.orthodoxindia --project-name oci_prayer_app oci_prayer_app
+```
+
+- Application id: `org.orthodoxindia.oci_prayer_app` (already decided — do not ask, use this
+  exactly). `flutter create --org org.orthodoxindia` sets the Android applicationId and iOS
+  bundle id prefix; verify the full id is `org.orthodoxindia.oci_prayer_app` in
+  `android/app/build.gradle` and `ios/Runner.xcodeproj`.
+- Replace the default counter demo screen with a minimal "OCI Prayer App" placeholder screen
+  (a centered label + theme placeholder). Keep it minimal — no features yet.
+- Add/keep a `.gitignore` (Flutter provides one; keep it).
+- `git init -b main` inside `code/oci_prayer_app`, then commit the scaffold.
+
+### 4. Smoke test / validation (Windows)
+- `flutter analyze` → must report **no issues**.
+- `flutter test` → the default widget test must pass.
+- `flutter build apk --debug` → must produce a debug Android APK successfully (confirms the
+  Android toolchain works). If the Android SDK is unavailable, document it clearly and verify
+  with `flutter test` + `flutter analyze` instead of failing the run.
+- `flutter run -d windows` → the placeholder app must launch in a native **Windows desktop
+  window** (this is the daily live-test loop). Confirm it opens and hot-reloads.
+
+### 4b. iOS verification (MacBook Pro — separate machine, same repo)
+On the MacBook Pro (after `flutter doctor` passes for iOS/Xcode):
+- `flutter run -d ios` → the placeholder app must launch in the **iOS Simulator** and hot-reload.
+- `flutter build ios --simulator` → must produce a simulator build successfully.
+Report the iOS results back; do not attempt iOS on the Windows machine.
+
+### 5. Report back
+Return:
+- Final toolchain summary (`flutter --version`, `flutter doctor` Android status)
+- The application id used (`org.orthodoxindia.oci_prayer_app`)
+- Project structure tree (`code/oci_prayer_app/`)
+- Paths to the produced Android build + confirmed Windows desktop launch
+- Any toolchain issue you could NOT resolve and why (including iOS being Mac-only)
+
+## Pitfalls / notes
+- Do NOT change the repo layout of the parent repo — only work inside `code/`.
+- Do NOT add any analytics/telemetry dependencies. This is a privacy-first project.
+- Keep dependencies at Flutter defaults for this scaffold (no Supabase/etc. yet — that's a later phase).
+- Flutter on Windows: use git bash or PowerShell for commands; `flutter` must be on PATH.
